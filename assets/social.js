@@ -2,8 +2,14 @@
  * Same file lives in both repos: AETHER-Site/assets/social.js and AETHER-Shop/assets/social.js.
  * Edit one, copy it to the other. Also update "sameAs" in AETHER-Site/index.html (SEO).
  * Renders icons into every <footer> and any element with [data-social]. Icons: Font Awesome 6.5 (already on every page).
+ *
+ * DISCORD: paste the server's permanent invite link below (Discord > Invite People > Edit invite link > Expire after: Never).
+ * While it is empty nothing Discord-related shows. Once set, a Discord icon joins the footer and every
+ * element with [data-discord] (the "Join the Discord" button on the home page) becomes visible and points to it.
  */
 (function () {
+  var DISCORD = '';
+
   var LINKS = [
     { name: 'Instagram', icon: 'fa-instagram',   url: 'https://www.instagram.com/a2aether' },
     { name: 'Facebook',  icon: 'fa-facebook-f',  url: 'https://www.facebook.com/profile.php?id=61595552717280' },
@@ -11,6 +17,7 @@
     { name: 'Threads',   icon: 'fa-threads',     url: 'https://www.threads.com/@a2aether' },
     { name: 'Reddit',    icon: 'fa-reddit-alien', url: 'https://www.reddit.com/user/a2aether' }
   ];
+  if (DISCORD) LINKS.push({ name: 'Discord', icon: 'fa-discord', url: DISCORD });
 
   var CSS =
     '.ae-social{display:flex;justify-content:center;flex-wrap:wrap;gap:1.25rem;margin-top:1.1rem}' +
@@ -48,6 +55,10 @@
     var targets = document.querySelectorAll('footer, [data-social]');
     for (var k = 0; k < targets.length; k++) {
       if (!targets[k].querySelector('.ae-social')) targets[k].appendChild(build());
+    }
+    if (DISCORD) {
+      var d = document.querySelectorAll('[data-discord]');
+      for (var j = 0; j < d.length; j++) { d[j].href = DISCORD; d[j].hidden = false; }
     }
   }
 

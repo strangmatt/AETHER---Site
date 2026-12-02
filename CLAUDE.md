@@ -19,6 +19,7 @@ Related repos: `strangmatt/AETHER-Shop` (store), and the Sanity Studio.
 
 ## Social media
 - **Social links** (Instagram, Facebook, X, Threads, Reddit — all @a2aether) live in `assets/social.js`, which renders the footer icons. The same file is in BOTH repos (site + shop): change one, copy to the other. Also update `sameAs` JSON-LD in the site's index.html.
+- **Community section** is on the home page (`#community` in index.html): our Reddit, r/SR17018, r/SR17018SourceReview. **Discord:** paste the invite into `DISCORD` at the top of `assets/social.js` (both repos); until then every `[data-discord]` link stays hidden. After setting it, redeploy the shop with the Vercel CLI.
 
 ## Two computers — automatic sync
 This repo is edited from two machines (LAPTOP and WORK), each with its own Claude. They share `CLAUDE-LOG.md` and `INBOX.md` in the **AETHER-Shop** repo (private).

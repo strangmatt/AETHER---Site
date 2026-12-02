@@ -669,6 +669,48 @@
 
     .signal-download:hover { color: var(--gold); }
 
+    .community-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .community-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      max-width: 340px;
+      border: 1px solid rgba(154, 125, 46, 0.45);
+      color: var(--gold);
+      text-decoration: none;
+      font-family: 'GeometosRounded', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.25rem;
+      border-radius: 4px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .community-btn:hover,
+    .community-btn:focus-visible { background: rgba(154, 125, 46, 0.12); border-color: var(--gold); }
+    .community-btn[hidden] { display: none; }
+    .community-btn.discord { background: #5865f2; border-color: #5865f2; color: #fff; }
+    .community-btn.discord:hover,
+    .community-btn.discord:focus-visible { background: #4752c4; border-color: #4752c4; }
+
+    .community-note {
+      margin-top: 1.25rem;
+      font-family: 'GeometosRounded', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      line-height: 1.9;
+      color: #55554f;
+    }
+
     /* Signal in modal */
     .social-icon.signal { background: #3a76f0; }
 
@@ -1044,6 +1086,25 @@
       legal, medical, or therapeutic advice. Always consult a qualified
       professional. Know your local laws.
     </p>
+
+    <div class="rule"></div>
+
+    <div class="contact" id="community">
+      <p class="contact-title">Community</p>
+      <p class="contact-text">
+        Ask questions, share reports, and compare notes<br/>
+        with other people doing the reading.
+      </p>
+      <div class="community-links">
+        <a class="community-btn discord" data-discord hidden href="#" target="_blank" rel="noopener"><i class="fa-brands fa-discord" aria-hidden="true"></i> Join the Discord</a>
+        <a class="community-btn" href="https://www.reddit.com/user/a2aether" target="_blank" rel="noopener me"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i> &AElig;THER on Reddit</a>
+        <a class="community-btn" href="https://www.reddit.com/r/SR17018/" target="_blank" rel="noopener"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i> r/SR17018</a>
+        <a class="community-btn" href="https://www.reddit.com/r/SR17018SourceReview/" target="_blank" rel="noopener"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i> r/SR17018SourceReview</a>
+      </div>
+      <p class="community-note">
+        The two SR-17018 subreddits are independent communities. &AElig;THER does not run them.
+      </p>
+    </div>
 
     <div class="rule"></div>
 

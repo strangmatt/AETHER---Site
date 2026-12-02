@@ -512,3 +512,5 @@ textarea:focus-visible,
   .site-nav { padding-top: 2rem; }
   .site-nav .nav-label { min-width: 100%; margin-bottom: 0.1rem; }
 }
+
+.learn-more[hidden] { display: none; }
