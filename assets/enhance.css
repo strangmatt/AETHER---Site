@@ -241,3 +241,21 @@ body::after {
 .card-body    { font-size: 0.86rem; line-height: 1.9; }
 .book-desc    { font-size: 0.85rem; line-height: 1.85; }
 .about        { font-size: 0.92rem; line-height: 2; }
+
+/* Lists that hold paragraphs, not labels.                                     */
+/* .effects-list was designed for short entries ("Nausea", "Euphoria") and sits */
+/* at 0.64rem in Geometos. Several pages use it for prose, which then rendered  */
+/* half the size of the paragraphs beside it and in the display font. Adding    */
+/* `prose` to the <ul> gives those items the same treatment .section-body gets  */
+/* above. Short-label lists are untouched and keep the display font.            */
+.effects-list.prose { gap: 0.9rem; }
+.effects-list.prose li {
+  font-family: 'Avenir Next', 'Seravek', 'Segoe UI', 'Trebuchet MS',
+               'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0.012em;
+  font-size: 0.95rem;
+  line-height: 1.95;
+  color: #aaaaaa;
+  padding-left: 1.1rem;
+}
+.effects-list.prose li::before { top: 0.3rem; font-size: 0.7rem; }

@@ -108,15 +108,6 @@
        .section-body does in enhance.css, instead of the 0.64rem display-font
        list style meant for short entries. Subheadings match
        .section-title rather than sitting larger than the headings above them. */
-    .effects-list { gap: 0.9rem; }
-    .effects-list li {
-      font-family: 'Avenir Next', 'Seravek', 'Segoe UI', 'Trebuchet MS',
-                   'Helvetica Neue', Arial, sans-serif;
-      letter-spacing: 0.012em;
-      font-size: 0.95rem; line-height: 1.95; color: #aaaaaa;
-      padding-left: 1.1rem;
-    }
-    .effects-list li::before { top: 0.3rem; font-size: 0.7rem; }
     .sub-title { font-family: 'GeometosRounded', sans-serif; font-size: 0.6rem;
       letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold);
       margin: 1.75rem 0 0.85rem; }
@@ -187,7 +178,7 @@
 
       <div class="section" id="findings">
         <h2 class="section-title">What We Found</h2>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong>It binds the ordinary pocket.</strong> SR-17018 sits where morphine sits, 1.4&nbsp;Å from fentanyl&rsquo;s centre of mass, with Asp149 at 2.7&nbsp;Å. There is no second site and no membrane-facing cavity.</li>
           <li><strong>It ignores one face of that pocket.</strong> SR-17018 touches the helix-7 triad with a single atom, 2% of its contacts. Every other ligand measured uses 12 to 35%. Helix 7 is the interface whose mutation abolishes arrestin recruitment, and arrestin signalling is tied to tolerance.</li>
           <li><strong>The non-competitive behaviour tracks with three halogen atoms.</strong> Across the compounds in this series, the ones that refuse to compete all carry two chlorines on one ring and a halogen on the other; the one that competes normally carries none. In the structure those halogens press into a shoulder of the pocket that morphine never touches. <a href="#scaffold" style="color:#9A7D2E;">The measurement is here.</a></li>
@@ -248,7 +239,7 @@
 
         <h3 class="sub-title">2. Where those halogens sit in the receptor</h3>
         <p class="section-body">Taking the deposited SR-17018 complex (<a href="https://www.rcsb.org/structure/8EFL" target="_blank" rel="noopener" style="color:#9A7D2E;">8EFL</a>) apart into its three pieces and measuring each one separately:</p>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong>The piperidine nitrogen does the ordinary job.</strong> It sits 3.2&nbsp;Å from the Asp149 carboxylate &mdash; the salt bridge every opioid uses. Fentanyl&rsquo;s is 3.2&nbsp;Å measured the same way. Nothing unusual here, which rules out the simplest explanation, that the drug skips the normal anchor.</li>
           <li><strong>The chlorobenzyl arm fills the deep pocket</strong>, against Met153, Ile298, His299, Val302 and Val238 &mdash; where morphine and fentanyl put their own bulk.</li>
           <li><strong>The dichlorinated benzimidazolone reaches somewhere else.</strong> It presses against Gln126, Asn129, Trp135, Val145, Thr122 and Cys219 &mdash; the shoulder built from helix 2 and the second extracellular loop. The two chlorines are the contact atoms: one 3.4&nbsp;Å from Asn129 and Trp135, the other 3.5&nbsp;Å from Gln126 and Val145.</li>
@@ -272,7 +263,7 @@
         <p class="section-body"><strong>This is not a second site.</strong> There is one molecule in one pocket: the two copies in 8EFL are two separate receptors with one drug each, and the nearest point of the sodium pocket is 11.6&nbsp;Å away. What the measurement describes is a single molecule holding the ordinary anchor <em>and</em> gripping a shoulder beside it. A drug with two grips is harder for an antagonist to lever out cleanly than a drug with one, and that is the pharmacological signature these compounds show.</p>
         <p class="section-body" style="margin-top:1rem;">It is also what both laboratories have been circling. Stahl et&nbsp;al. proposed an allosteric site &ldquo;distinct from the <sup>3</sup>H-naloxone orthosteric site&rdquo; and wrote that binding across two sites &ldquo;may be possible&rdquo; without testing it. <a href="https://doi.org/10.1016/j.neuropharm.2024.110093" target="_blank" rel="noopener" style="color:#9A7D2E;">Singleton et&nbsp;al., <em>Neuropharmacology</em> 2024</a>, from Dundee, concluded independently that SR-17018 works &ldquo;through interactions with &micro; receptors outside the orthosteric agonist site&rdquo;. The halogenated benzimidazolone, pressed into the helix-2 shoulder, is a candidate for what they are both describing.</p>
         <p class="section-body" style="margin-top:1.25rem;"><strong>Three reasons to hold it loosely:</strong></p>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong>The halogens do two things at once.</strong> They are the contact atoms in the shoulder, and they are also most of the reason these compounds are greasy. The originating laboratory&rsquo;s own explanation is the grease: poorly soluble, highly brain-penetrant compounds that &ldquo;are expected to partition into membrane preparations, which likely contributes to the persistent G protein signaling observed despite extensive washing&rdquo;. Chemistry alone cannot separate the two explanations, because the same atoms drive both. <strong>But they are not alternatives, and they may be the same story.</strong> Dissolving into the membrane explains why the effect survives washing; on its own it does not explain why the drug makes an antagonist bind <em>better</em>, which is measured at equilibrium, with no washing involved. The Dundee group joins them: the grease may be the <em>route</em> rather than the reservoir &mdash; &ldquo;the lipophilicity of SR-17018 allows it to partition into the cell membrane to access additional sites on the &micro; receptor&rdquo;, the same thing that has been proposed for fentanyl. On that reading the halogens matter twice over: they carry the drug in through the lipid, and they are what it holds on with once it arrives.</li>
           <li><strong>The contact pattern is not unique.</strong> FH210, a G&nbsp;protein-biased relative of PZM21 (<a href="https://www.rcsb.org/structure/7SCG" target="_blank" rel="noopener" style="color:#9A7D2E;">7SCG</a>), puts 27% of its contacts on helix 2 and 3% on helix 7 &mdash; almost exactly SR-17018&rsquo;s profile &mdash; and nobody reports it as non-competitive. The pattern may track with bias rather than with competition.</li>
           <li><strong>SR-11501 differs in more than its halogens.</strong> It carries a different aromatic arm too, so it is a comparison, not a controlled experiment.</li>
@@ -281,7 +272,7 @@
 
         <h3 class="sub-title">4. Is it simply partial agonism?</h3>
         <p class="section-body">The obvious objection, and the right one to raise. A partial agonist in a tissue with no spare receptors loses <em>height</em> rather than potency when an antagonist is added, because it has no reserve to draw on. On a plot that is indistinguishable from non-competition. SR-17018 is a partial agonist. So is the effect just an artefact of a low ceiling? Three things in the published data say no.</p>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong>It appears in binding, where efficacy does not exist.</strong> The SR compounds only partially displace the antagonist radioligands <sup>3</sup>H-diprenorphine and <sup>3</sup>H-naloxone, while displacing <sup>3</sup>H-DAMGO completely. A displacement curve that stops short cannot be caused by a drug&rsquo;s efficacy &mdash; a binding assay measures how much is stuck to the receptor, not how much response it produces. The fitted cooperativity is positive for all four SR compounds (&alpha; 1.4 to 6.8) and absent for every competitive comparator, including fentanyl, sufentanil, oliceridine and SR-11501. Positive cooperativity means drug and antagonist sit on the receptor <em>at the same time</em> rather than excluding one another &mdash; the authors state it plainly, that the SR compounds &ldquo;increase the affinity of <sup>3</sup>H-naloxone and <sup>3</sup>H-diprenorphine for the receptor&rdquo;, and show it directly: adding SR-17018 on top of SR-14968 <em>increases</em> <sup>3</sup>H-naloxone binding. That is what two grips look like. In fairness the paper reports both findings &mdash; a curve that falls, and a cooperativity that is positive &mdash; and never reconciles them, and it publishes no plateau values. We flag the tension rather than resolve it.</li>
           <li><strong>The ranking runs backwards.</strong> SR-14968 is the full agonist of the set, ceiling 99%, and it is the one whose ceiling naloxone pulls down &mdash; to 92%, then 70%. SR-17018, the partial one at 59%, gives a shift that its own authors describe as what &ldquo;would be expected if the two ligands act competitively&rdquo;. If a low ceiling were the cause, the more partial drug would show more of the effect, not less.</li>
           <li><strong>Two drugs with the same efficacy behave oppositely.</strong> In one brainstem assay SR-17018 alone reaches 48% and SR-11501 alone reaches 42% &mdash; the same partial efficacy, the same tissue, the same experiment &mdash; yet SR-11501 competes with a full agonist normally and SR-17018 does not. Oliceridine, weaker still at about 10%, also competes normally. Both numbers are published; the comparison is not drawn in the paper.</li>
@@ -300,7 +291,7 @@
 
         <h3 class="sub-title">The experiment, run twice, in two laboratories</h3>
         <p class="section-body">Both groups ran the same test: put a strong agonist on the receptor, add the drug in question, and see whether it drags the response down to its own lower level. That is precipitated withdrawal in a dish.</p>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8640941/" target="_blank" rel="noopener" style="color:#9A7D2E;">Stahl et&nbsp;al., 2021</a>, in brainstem tissue.</strong> Sufentanil, oliceridine and SR-11501 all compete and pull the response down &mdash; the expected behaviour. SR-17018 and SR-15099 are, in the authors&rsquo; words, &ldquo;unable to compete&rdquo;.</li>
           <li><strong><a href="https://doi.org/10.1016/j.neuropharm.2024.110093" target="_blank" rel="noopener" style="color:#9A7D2E;">Singleton et&nbsp;al., 2024</a>, in cells.</strong> &ldquo;SR-17018 only negligibly diminished&rdquo; the response to a full agonist, &ldquo;whereas fentanyl, morphine and TRV130 all exhibited the anticipated competitive inhibition&rdquo;.</li>
         </ul>
@@ -339,11 +330,11 @@
         <p class="section-body">Assembled on 4 December 2026 by searching PubMed and Europe&nbsp;PMC for <em>SR-17018, SR17018, SR-14968, SR15099, SR-15099</em> and <em>SR-11501</em>. Europe&nbsp;PMC searches the full text of open-access articles, not just titles and abstracts, which is how the preprints and the thesis below surfaced. Twenty-four journal articles name one of these compounds in their title or abstract. Every link goes to the publisher via its DOI; the PMID lets you find the free abstract.</p>
         <p class="section-body" style="margin-top:1rem;">Notes are given only where we have read the paper ourselves. The rest are listed without comment rather than summarised from their titles.</p>
         <h3 class="sub-title">Where they came from</h3>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong>Schmid et&nbsp;al., 2017</strong> &middot; <em>Cell 171:1165-1175.e13</em><br><a href="https://doi.org/10.1016/j.cell.2017.10.035" target="_blank" rel="noopener" style="color:#9A7D2E;">Bias Factor and Therapeutic Window Correlate to Predict Safer Opioid Analgesics</a><br><span style="color:#8a8a80;">PMID 29149605 &middot; The paper that introduced the series, SR-17018 and SR-15099 among them.</span></li>
         </ul>
         <h3 class="sub-title">Mechanism and pharmacology</h3>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong>Stahl et&nbsp;al., 2021</strong> &middot; <em>Proc Natl Acad Sci U S A 118</em><br><a href="https://doi.org/10.1073/pnas.2102178118" target="_blank" rel="noopener" style="color:#9A7D2E;">G protein signaling-biased mu opioid receptor agonists that produce sustained G protein activation are noncompetitive agonists</a><br><span style="color:#8a8a80;">PMID 34819362 &middot; The non-competitive result.</span></li>
           <li><strong>Stahl et&nbsp;al., 2022</strong> &middot; <em>Biochemistry 61:1923-1935</em><br><a href="https://doi.org/10.1021/acs.biochem.1c00466" target="_blank" rel="noopener" style="color:#9A7D2E;">Low Intrinsic Efficacy Alone Cannot Explain the Improved Side Effect Profiles of New Opioid Agonists</a><br><span style="color:#8a8a80;">PMID 34468132</span></li>
           <li><strong>Singleton et&nbsp;al., 2024</strong> &middot; <em>Neuropharmacology 258:110093</em><br><a href="https://doi.org/10.1016/j.neuropharm.2024.110093" target="_blank" rel="noopener" style="color:#9A7D2E;">Activation of μ receptors by SR-17018 through a distinctive mechanism</a><br><span style="color:#8a8a80;">PMID 39067665 &middot; Depleted receptors with &beta;-FNA across twelve agonists; SR-17018 was the only one not unmasked as partial.</span></li>
@@ -354,12 +345,12 @@
           <li><strong>Stahl et&nbsp;al., 2026</strong> &middot; <em>Nature 650:500-508</em><br><a href="https://doi.org/10.1038/s41586-025-09880-5" target="_blank" rel="noopener" style="color:#9A7D2E;">GTP release-selective agonists prolong opioid analgesic efficacy</a><br><span style="color:#8a8a80;">PMID 41407861 &middot; The originating laboratory&rsquo;s newest mechanism.</span></li>
         </ul>
         <h3 class="sub-title">Structure and modelling</h3>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong>Zhuang et&nbsp;al., 2022</strong> &middot; <em>Cell 185:4361-4375.e19</em><br><a href="https://doi.org/10.1016/j.cell.2022.09.041" target="_blank" rel="noopener" style="color:#9A7D2E;">Molecular recognition of morphine and fentanyl by the human μ-opioid receptor</a><br><span style="color:#8a8a80;">PMID 36368306 &middot; The cryo-EM structures, including 8EFL, measured on this page.</span></li>
           <li><strong>Podlewska et&nbsp;al., 2020</strong> &middot; <em>Molecules 25</em><br><a href="https://doi.org/10.3390/molecules25204636" target="_blank" rel="noopener" style="color:#9A7D2E;">Molecular Modeling of µ Opioid Receptor Ligands with Various Functional Properties: PZM21, SR-17018, Morphine, and Fentanyl-Simulated Interaction Patterns Confronted with Experimental Data</a><br><span style="color:#8a8a80;">PMID 33053718</span></li>
         </ul>
         <h3 class="sub-title">Animals: behaviour, tolerance, breathing</h3>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong>Grim et&nbsp;al., 2020</strong> &middot; <em>Neuropsychopharmacology 45:416-425</em><br><a href="https://doi.org/10.1038/s41386-019-0491-8" target="_blank" rel="noopener" style="color:#9A7D2E;">A G protein signaling-biased agonist at the μ-opioid receptor reverses morphine tolerance while preventing morphine withdrawal</a><br><span style="color:#8a8a80;">PMID 31443104 &middot; The tolerance result the reputation rests on.</span></li>
           <li><strong>Pantouli et&nbsp;al., 2021</strong> &middot; <em>Neuropharmacology 185:108439</em><br><a href="https://doi.org/10.1016/j.neuropharm.2020.108439" target="_blank" rel="noopener" style="color:#9A7D2E;">Comparison of morphine, oxycodone and the biased MOR agonist SR-17018 for tolerance and efficacy in mouse models of pain</a><br><span style="color:#8a8a80;">PMID 33345829</span></li>
           <li><strong>Schwienteck et&nbsp;al., 2019</strong> &middot; <em>Neuropharmacology 150:200-209</em><br><a href="https://doi.org/10.1016/j.neuropharm.2019.01.020" target="_blank" rel="noopener" style="color:#9A7D2E;">Effectiveness comparisons of G-protein biased and unbiased mu opioid receptor ligands in warm water tail-withdrawal and drug discrimination in male and female rats</a><br><span style="color:#8a8a80;">PMID 30660628</span></li>
@@ -370,19 +361,19 @@
           <li><strong>Zamarripa et&nbsp;al., 2024</strong> &middot; <em>Psychopharmacology (Berl) 241:2453-2469</em><br><a href="https://doi.org/10.1007/s00213-024-06690-x" target="_blank" rel="noopener" style="color:#9A7D2E;">Comparison of the reinforcing, antinociceptive, and respiratory depressant effects of prototypical and G-protein biased mu-opioid receptor agonists in male and female Sprague-Dawley rats</a><br><span style="color:#8a8a80;">PMID 39333403 &middot; An independent group, rats, plethysmography: no respiratory depression above the antinociceptive range &mdash; but the SR compounds did function as reinforcers.</span></li>
         </ul>
         <h3 class="sub-title">People, and the market</h3>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong>Picard et&nbsp;al., 2026</strong> &middot; <em>Front Pharmacol 17:1899247</em><br><a href="https://doi.org/10.3389/fphar.2026.1899247" target="_blank" rel="noopener" style="color:#9A7D2E;">Observational characterization of self-reported SR-17018 exposure and outcomes in individuals with prior opioid use histories</a><br><span style="color:#8a8a80;">PMID 42807096 &middot; The first published human data: a self-report registry.</span></li>
           <li><strong>Raffa et&nbsp;al., 2026</strong> &middot; <em>Cureus 18:e116383</em><br><a href="https://doi.org/10.7759/cureus.116383" target="_blank" rel="noopener" style="color:#9A7D2E;">Internet Sales of "Research Grade Compounds": The Opioid SR-17018 (SR-17) as an Example</a><br><span style="color:#8a8a80;">PMID 42755511 &middot; On these being sold online as research chemicals.</span></li>
         </ul>
         <h3 class="sub-title">Reviews</h3>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong>Liu et&nbsp;al., 2026</strong> &middot; <em>Neurochem Int 196:106162</em><br><a href="https://doi.org/10.1016/j.neuint.2026.106162" target="_blank" rel="noopener" style="color:#9A7D2E;">Therapeutic potential of biased μ-opioid receptor agonists for delaying opioid tolerance in chronic pain management</a><br><span style="color:#8a8a80;">PMID 42031206</span></li>
           <li><strong>Xu et&nbsp;al., 2026</strong> &middot; <em>Drug Des Devel Ther 20:646263</em><br><a href="https://doi.org/10.2147/DDDT.S646263" target="_blank" rel="noopener" style="color:#9A7D2E;">Clinical Evaluation of Biased μ-Opioid Receptor Agonists: A Narrative Comparative Review from Oliceridine to Tegileridine and Mechanistic Reappraisal</a><br><span style="color:#8a8a80;">PMID 42948332</span></li>
         </ul>
 
         <h3 class="sub-title">Preprints, a thesis and the patent</h3>
         <p class="section-body">These are the hard ones to find: none is indexed in PubMed under the compound names. Four of the preprints are free versions of papers that were later published behind paywalls, which makes them the most useful links on this page if you do not have library access.</p>
-        <ul class="effects-list" style="margin-top:0.5rem;">
+        <ul class="effects-list prose" style="margin-top:0.5rem;">
           <li><strong>Bannister, Bohn &amp; Schmid</strong> &middot; <em>Patent US10751335B2</em><br><a href="https://patents.google.com/patent/US10751335B2/en" target="_blank" rel="noopener" style="color:#9A7D2E;">Signaling-biased mu opioid receptor agonists</a><br><span style="color:#8a8a80;">Filed by The Scripps Research Institute, later assigned to the University of Florida Board of Trustees. The compounds are claimed here as numbered examples; SR-14968 is Example&nbsp;2. This is the document that makes them property.</span></li>
           <li><strong>Batista Gondin, 2019</strong> &middot; <em>Doctoral thesis</em><br>Molecular mechanisms controlling &micro;-opioid receptor activation<br><span style="color:#8a8a80;">Indexed by Europe&nbsp;PMC as a thesis. No DOI.</span></li>
           <li><strong>Singleton et&nbsp;al., 2025</strong> &middot; <em>bioRxiv preprint</em><br><a href="https://doi.org/10.1101/2025.07.01.662507" target="_blank" rel="noopener" style="color:#9A7D2E;">The c-Src inhibitor eCF506 diminishes opioid tolerance creating bias against &beta;-arrestin2 recruitment</a><br><span style="color:#8a8a80;">Not peer reviewed. The newest work from the Dundee group, and not yet in PubMed under these compound names.</span></li>
