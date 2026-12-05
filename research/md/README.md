@@ -56,6 +56,25 @@ micromamba run -p ./env python analyze.py sr17018_s1.dcd rec_fix.pdb lig_SR-1701
 Also: the C-terminal residue has no OXT (truncated construct), which OpenMM rejects.
 `add_oxt.py` adds it at 1.25 Å and 119.5°.
 
+## Measured speed: this does NOT run usefully on CPU
+
+The protein-only half of the protocol was validated end to end on 8 CPU cores:
+system built (4713 atoms after hydrogens, 1148 restrained backbone atoms),
+minimisation converged (-33273 -> -36702 kJ/mol), dynamics stable.
+
+**0.6 ns/day.**
+
+That is one 20 ns run in 33 days, or 200 days for the full two-compound,
+three-seed comparison. CPU is not a viable venue, and that is a hardware
+limit rather than anything wrong with the protocol.
+
+Compounding speedups could reach roughly 12 ns/day -- a 1.0 nm cutoff (~2.5x),
+truncating to the pocket (~4x), and a 4 fs step via hydrogen mass
+repartitioning (~2x) -- which is 10 days for the full set, and truncation
+costs you some of the result's meaning. A single RTX-class GPU does this
+system at roughly 150 ns/day: the whole experiment inside a day. **Run it on a
+GPU.**
+
 ## Status
 
 `prep_ligand.py` and `add_oxt.py` are tested and verified. `run_md.py` and
