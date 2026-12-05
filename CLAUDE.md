@@ -11,6 +11,7 @@ Static HTML/CSS/JS, no build step. Hosted on Vercel (team `aether4`, project `ae
 ## Conventions
 - Dark theme (#0a0a0a bg), gold accent #9A7D2E, GeometosRounded font. Shared styles in `assets/substance.css`.
 - Canonicals, sitemap.xml and OG tags all use `https://www.aethera2.com`. Add new pages to `sitemap.xml`.
+- **Long text in a list needs `class="effects-list prose"`.** Plain `.effects-list` is 0.64rem in the Geometos display font, for short entries ("Nausea"). `enhance.css` moves prose to a humanist stack at 0.95rem, and the `prose` modifier extends that to list items. Without it, paragraph-length bullets render two-thirds the size of the text beside them. Short-label lists keep the plain class.
 - **CSP in `vercel.json`:** any new external resource (image host, script, font, API) must be added to the Content-Security-Policy allowlist or the browser blocks it. Pages use inline scripts and handlers, so keep `'unsafe-inline'`.
 - The Signal contact link lives in `index.html` (`openSignal`) and in the shop repo's `store.html` (`SIGNAL_LINK`). Update both together.
 - The "Harm Reduction Store" button links to `aether-shop-aether4.vercel.app` (shop.aethera2.com DNS is not set up).
