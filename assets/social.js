@@ -5,7 +5,8 @@
  *
  * DISCORD: paste the server's permanent invite link below (Discord > Invite People > Edit invite link > Expire after: Never).
  * While it is empty nothing Discord-related shows. Once set, a Discord icon joins the footer and every
- * element with [data-discord] (the "Join the Discord" button on the home page) becomes visible and points to it.
+ * element with [data-discord] (the "Join the Discord" button on the home page) becomes visible and points to it,
+ * and any [data-discord-card] wrapper (the Discord card on community.html) is unhidden.
  */
 (function () {
   var DISCORD = '';
@@ -59,6 +60,9 @@
     if (DISCORD) {
       var d = document.querySelectorAll('[data-discord]');
       for (var j = 0; j < d.length; j++) { d[j].href = DISCORD; d[j].hidden = false; }
+      // wrappers that should appear only once a Discord invite exists (community.html cards)
+      var w = document.querySelectorAll('[data-discord-card]');
+      for (var m = 0; m < w.length; m++) { w[m].hidden = false; }
     }
   }
 
