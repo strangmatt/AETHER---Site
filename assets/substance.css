@@ -514,3 +514,30 @@ textarea:focus-visible,
 }
 
 .learn-more[hidden] { display: none; }
+
+/* Reagent test plates — colour is the data, so no grayscale/contrast filter */
+.reagent-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2rem 0 0.5rem;
+}
+.reagent-photos figure { margin: 0; }
+.reagent-photos img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid rgba(154,125,46,0.35);
+}
+.reagent-photos figcaption {
+  font-family: 'GeometosRounded', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #3a3a36;
+  margin-top: 0.5rem;
+  line-height: 1.8;
+}
+@media (max-width: 640px) {
+  .reagent-photos { grid-template-columns: 1fr; }
+}
