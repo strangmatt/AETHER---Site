@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.aethera2.com/</loc>
     <lastmod>2026-08-01</lastmod>
@@ -74,9 +75,19 @@
   </url>
   <url>
     <loc>https://www.aethera2.com/sr17018.html</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.aethera2.com/assets/reagent/sr-17018-reagent-test-ehrlich-marquis.jpg</image:loc>
+      <image:title>SR 17018 reagent test &#8212; Ehrlich, Froehde, Hofmann, Liebermann, Mandelin, Marquis</image:title>
+      <image:caption>Spot plate of material sold as SR 17018: Ehrlich red deepening to red-brown, Froehde light purple, Hofmann pink, Liebermann mostly clear, Mandelin green with orange streaks turning purple, Marquis salmon.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.aethera2.com/assets/reagent/sr-17018-reagent-test-mecke-zimmermann.jpg</image:loc>
+      <image:title>SR 17018 reagent test &#8212; Mecke, Simons, Robadope, Zimmermann</image:title>
+      <image:caption>Spot plate of material sold as SR 17018: Mecke black to dark green with a pink edge ring darkening to deep purple, Simons light pink with powder undissolved, Robadope light green, Zimmermann peach.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.aethera2.com/harmala.html</loc>
@@ -92,9 +103,19 @@
   </url>
   <url>
     <loc>https://www.aethera2.com/sr15099.html</loc>
-    <lastmod>2026-09-26</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.aethera2.com/assets/reagent/sr-15099-reagent-test-ehrlich-marquis.jpg</image:loc>
+      <image:title>SR-15099 reagent test &#8212; Ehrlich, Froehde, Hofmann, Liebermann, Mandelin, Marquis</image:title>
+      <image:caption>Spot plate of material sold as SR-15099: Ehrlich red, Froehde light purple shifting to light green, Hofmann light pink, Liebermann light orange, Mandelin green with orange streaks turning purple, Marquis light burnt orange.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.aethera2.com/assets/reagent/sr-15099-reagent-test-mecke-zimmermann.jpg</image:loc>
+      <image:title>SR-15099 reagent test &#8212; Mecke, Simons, Robadope, Zimmermann</image:title>
+      <image:caption>Spot plate of material sold as SR-15099: Mecke black to dark green with a red edge ring, Simons light pink, Robadope light green, Zimmermann peach holding with a light yellow tint.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.aethera2.com/community.html</loc>
