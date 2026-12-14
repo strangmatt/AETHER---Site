@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reagent Map &mdash; Which Reagent Sees Which Group &mdash; &AElig;THER</title>
+  <meta name="description" content="An interactive reagent map for psilocybin, DMT, 5-MeO-DMT, mescaline, 2C-B, harmala and the SR compounds. Click a reagent to highlight the functional group it actually responds to. Ehrlich, Hofmann, Marquis, Froehde, Mandelin, Mecke, Liebermann, Simons, Robadope and Zimmermann." />
+  <link rel="canonical" href="https://www.aethera2.com/reagent-map.html" />
+
+  <meta property="og:type"        content="article" />
+  <meta property="og:url"         content="https://www.aethera2.com/reagent-map.html" />
+  <meta property="og:title"       content="Reagent Map &mdash; Which Reagent Sees Which Group" />
+  <meta property="og:description" content="Click a reagent, see the functional group it responds to light up on the molecule. Ten reagents across eight compounds, with the colours we actually observed marked apart from the ones we did not." />
+  <meta property="og:image"       content="https://www.aethera2.com/assets/og-image.png" />
+  <meta name="twitter:card"        content="summary" />
+  <meta name="twitter:title"       content="Reagent Map &mdash; Which Reagent Sees Which Group" />
+  <meta name="twitter:description" content="Click a reagent, see the functional group it responds to light up on the molecule." />
+  <meta name="twitter:image"       content="https://www.aethera2.com/assets/og-image.png" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="assets/substance.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/enhance.css" />
+  <script defer src="assets/enhance.js"></script>
+
+  <style>
+  .rmap{--panel:#111110;--dim:#8a8a80;--line:#2a2a26}
+  .rmap .grid{display:grid;grid-template-columns:1.2fr .95fr;gap:1.6rem;align-items:start}
+  @media(max-width:900px){.rmap .grid{grid-template-columns:1fr}}
+  .rmap .stage{background:var(--panel);border:1px solid var(--line);padding:.6rem .6rem .2rem;position:sticky;top:1rem}
+  @media(max-width:900px){.rmap .stage{position:static}}
+  .rmap svg{width:100%;height:auto;display:block}
+  .rmap .picker{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1rem}
+  .rmap .picker button{font-family:'GeometosRounded',sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;
+    background:none;border:1px solid var(--line);color:var(--dim);padding:.45rem .7rem;cursor:pointer}
+  .rmap .picker button:hover{color:#e8e8e0;border-color:#9A7D2E}
+  .rmap .picker button.on{color:#0a0a0a;background:#9A7D2E;border-color:#9A7D2E}
+  .rmap .legend{display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem .3rem .8rem;border-top:1px solid var(--line);margin-top:.4rem}
+  .rmap .chip{font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);padding:.22rem .55rem;cursor:pointer;background:none;font-family:inherit}
+  .rmap .chip:hover{color:#e8e8e0;border-color:#9A7D2E}
+  .rmap .chip.on{color:#0a0a0a;background:#9A7D2E;border-color:#9A7D2E}
+  .rmap .rlist{display:flex;flex-direction:column;gap:.4rem}
+  .rmap .r{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);
+    padding:.55rem .7rem;cursor:pointer;color:inherit;font-family:inherit;display:flex;align-items:center;gap:.65rem}
+  .rmap .r:hover{border-color:#4a4a42}
+  .rmap .r.on{border-color:#9A7D2E;background:#16150f}
+  .rmap .sw{flex:0 0 auto;width:34px;height:21px;border:1px solid rgba(255,255,255,.22);display:flex;overflow:hidden}
+  .rmap .sw i{display:block;flex:1}
+  .rmap .sw.empty{border-style:dashed;border-color:#3a3a34}
+  .rmap .rname{flex:1 1 auto;font-size:.85rem}
+  .rmap .tag{font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;padding:.16rem .4rem;white-space:nowrap}
+  .rmap .tag.pos{background:rgba(200,169,74,.16);color:#d8bd63}
+  .rmap .tag.none{background:rgba(90,107,122,.18);color:#8fa6b8}
+  .rmap .detail{margin-top:1rem;background:var(--panel);border:1px solid var(--line);padding:1rem 1.05rem}
+  .rmap .detail h3{font-family:'GeometosRounded',sans-serif;font-size:.6rem;letter-spacing:.22em;
+    text-transform:uppercase;color:#9A7D2E;margin:0 0 .15rem}
+  .rmap .mix{color:var(--dim);font-size:.74rem;margin:0 0 .85rem}
+  .rmap .row{display:flex;gap:.75rem;margin:.5rem 0;font-size:.82rem;color:#cfcfc6}
+  .rmap .row b{flex:0 0 6.8rem;color:var(--dim);font-weight:400;font-size:.58rem;letter-spacing:.14em;
+    text-transform:uppercase;padding-top:.2rem;font-family:'GeometosRounded',sans-serif}
+  .rmap .obs{display:flex;gap:1.1rem;margin:.85rem 0 .2rem;flex-wrap:wrap}
+  .rmap .obs div{display:flex;align-items:center;gap:.45rem;font-size:.78rem}
+  .rmap .obs .sw{width:38px;height:25px}
+  .rmap .obs small{display:block;color:var(--dim);font-size:.7rem}
+  .rmap .prov{margin-top:.85rem;padding-top:.7rem;border-top:1px solid var(--line);font-size:.7rem;color:var(--dim)}
+  .rmap .bond{stroke:#8e8e84;stroke-width:1.9;stroke-linecap:round;fill:none;transition:stroke .18s,stroke-width .18s}
+  .rmap .lbl{fill:#cfcfc6;font-size:15px;font-family:Georgia,'Times New Roman',serif;text-anchor:middle;dominant-baseline:central;transition:fill .18s}
+  .rmap .mask{fill:#111110}
+  .rmap .grp{transition:opacity .18s}
+  .rmap svg[data-hl] .grp{opacity:.24}
+  .rmap .cap{fill:#6a6a62;font-size:9px;letter-spacing:1.4px;font-family:'GeometosRounded',sans-serif}
+  .rmap .hit .bond{stroke:var(--hlc,#C8A94A);stroke-width:3.1}
+  .rmap .hit .lbl{fill:var(--hlc,#C8A94A)}
+  .rmap svg[data-hl] .grp.hit{opacity:1}
+  .rmap .tog{display:flex;gap:.4rem;margin:.2rem 0 0}
+  .rmap .tog button{flex:1;font-family:'GeometosRounded',sans-serif;font-size:.55rem;letter-spacing:.14em;
+    text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--dim);padding:.4rem;cursor:pointer}
+  .rmap .tog button.on{border-color:#9A7D2E;color:#9A7D2E}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="back-btn">&larr; Back</a>
+    <a href="index.html" class="header-logo"><img src="assets/logo-header.png" alt="&AElig;THER" /></a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1 class="title">Reagent Map</h1>
+      <p class="subtitle">Which reagent sees which group</p>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="sections">
+      <div class="section">
+        <p class="section-body">A reagent test does not identify a drug. It responds to a <strong>functional group</strong> &mdash; a particular arrangement of atoms &mdash; and reports a colour. Two different molecules carrying the same group give similar colours; one molecule missing the group gives nothing, however much of it you have. Knowing which group a reagent is asking about is the difference between reading a result and guessing at one.</p>
+        <p class="section-body" style="margin-top:1rem;">Pick a compound, then click a reagent to light up the part of the molecule it responds to. Click a group below the diagram to go the other way and see which reagents touch it.</p>
+      </div>
+
+      <div class="section rmap">
+        <div class="picker" id="picker"></div>
+        <div class="grid">
+          <div>
+            <div class="stage">
+              <svg id="mol" role="img" aria-label="Skeletal structure"></svg>
+              <div class="tog" id="tog" hidden>
+                <button id="b15" class="on">SR-15099 (Br)</button>
+                <button id="b17">SR 17018 (Cl)</button>
+              </div>
+              <div class="legend" id="legend"></div>
+            </div>
+          </div>
+          <div>
+            <div class="rlist" id="rlist"></div>
+            <div class="detail" id="detail"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">What this can and cannot tell you</h2>
+        <h3 class="sub-title">Negatives from specific reagents are the strong results</h3>
+        <p class="section-body">Simons, Robadope and Zimmermann each ask one narrow question &mdash; is there a secondary amine, a primary amine, an enolisable ketone. When one of those says no, that is real information, because the reagent has one job and it did it. Simons being blind to tertiary amines is not a flaw; it is how you tell a tertiary amine from a secondary one.</p>
+        <h3 class="sub-title">Strong colours from the acid and oxidant reagents are the weak results</h3>
+        <p class="section-body">Marquis, Froehde, Mandelin and Mecke are concentrated acid with something reactive in it. They will produce a colour from almost any electron-rich aromatic, and with Froehde and Mandelin the colour is largely the <em>metal</em> changing oxidation state rather than your compound doing anything characteristic. A dramatic colour is not a confident identification.</p>
+        <h3 class="sub-title">Reagents cannot separate close analogues</h3>
+        <p class="section-body">This is the lesson from our own plates. SR-15099 and SR 17018 differ by one atom &mdash; a bromine in place of a chlorine &mdash; and six of the ten reagents gave the same result on both, because nothing in the panel responds to that atom. The same logic applies across this site: a reagent panel cannot tell 2C-B from 2C-I, and it cannot tell psilocybin from psilocin. For that you need chromatography or a spectrum.</p>
+        <h3 class="sub-title">Where the colours here come from</h3>
+        <p class="section-body">Only two compounds on this page carry colours we measured ourselves: <strong>SR-15099 and SR 17018</strong>, run by hand on spot plates in December 2026, one batch of each. Those are marked <em>our plate</em>. A small number of entries are marked <em>published reference</em> and come from harm-reduction and forensic charts. Everything else is marked <strong>not tested</strong>, and it is blank on purpose &mdash; published charts for psilocybin and mescaline are thin, and the ones that exist contradict each other. An older DanceSafe kit listing and the current DanceSafe pamphlet give different Mandelin answers for the same drug. We would rather leave a cell empty than fill it with a colour we cannot stand behind.</p>
+        <p class="section-body" style="margin-top:1rem;">What is <em>not</em> a guess is the structural half: whether a given molecule contains the group a reagent responds to. That is read off the structure, and it is the same for everyone.</p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Before you rely on any of this</h2>
+        <ul class="effects-list prose">
+          <li><strong>Reagents show presence, not purity and not dose.</strong> A correct colour tells you something expected is in there. It does not tell you how much, or what else.</li>
+          <li><strong>They do not detect fentanyl.</strong> Use <a href="https://nextdistro.org/" target="_blank" rel="noopener" style="color:#9A7D2E;">fentanyl test strips</a> for that, free by mail, and carry naloxone.</li>
+          <li><strong>Colour charts disagree.</strong> Note which chart and which reagent batch you are reading, and prefer the manufacturer's current one over a screenshot.</li>
+          <li><strong>A reagent cannot see what is not there.</strong> If your sample is a mixture, a strong colour from one component hides everything else.</li>
+          <li><strong>Lab analysis settles what colour cannot.</strong> The <a href="https://www.streetsafe.supply/" target="_blank" rel="noopener" style="color:#9A7D2E;">UNC Street Drug Analysis Lab</a> takes samples free through harm-reduction programmes in 45 states, by code rather than by name.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <nav class="site-nav" aria-label="All pages">
+    <div class="nav-group"><span class="nav-label">Guides</span> <a href="index.html">Home</a> <a href="library.html">Library</a> <a href="microdosing.html">Microdosing</a> <a href="paws.html">PAWS</a> <a href="crisis.html">Crisis Guide</a> <a href="community.html">Community</a></div>
+    <div class="nav-group"><span class="nav-label">Research</span> <a href="receptor.html">The Receptor</a> <a href="sr17018.html">SR-17018</a> <a href="sr15099.html">SR-15099</a> <span class="here">Reagent Map</span></div>
+    <div class="nav-group"><span class="nav-label">Substances</span> <a href="psilocybin.html">Psilocybin</a> <a href="dmt.html">DMT</a> <a href="5meo-dmt.html">5-MeO-DMT</a> <a href="mescaline.html">Mescaline</a> <a href="2cb.html">2C-B</a> <a href="harmala.html">Harmala</a></div>
+    <div class="nav-group nav-store"><span class="nav-label">Shop</span> <a href="https://aether-shop-aether4.vercel.app/store.html" target="_blank" rel="noopener">Harm Reduction Store &rarr;</a></div>
+  </nav>
+
+  <footer>
+    <img class="footer-logo" src="assets/logo-header.png" alt="&AElig;THER" /><span>Ann Arbor</span>
+    <script src="assets/social.js" defer></script>
+  </footer>
+
+<script>
+const COMPOUNDS={"sr15099": {"name": "SR-15099", "sub": "Benzimidazolone opioid", "vb": "15 88 495 208", "svg": "<g class=\"grp g-arene1\"><path class=\"bond\" d=\"M146.4 171 L110 192 L73.6 171 L73.6 129 L110 108 L146.4 129 L146.4 171\"/><line class=\"bond\" x1=\"136.7\" y1=\"169.6\" x2=\"113.6\" y2=\"182.9\"/><line class=\"bond\" x1=\"79.7\" y1=\"163.3\" x2=\"79.7\" y2=\"136.7\"/><line class=\"bond\" x1=\"113.6\" y1=\"117.1\" x2=\"136.7\" y2=\"130.4\"/></g><g class=\"grp g-halo1\"><line class=\"bond\" x1=\"73.6\" y1=\"171\" x2=\"47\" y2=\"186\"/><line class=\"bond\" x1=\"73.6\" y1=\"129\" x2=\"47\" y2=\"114\"/><circle class=\"mask\" cx=\"37\" cy=\"192\" r=\"11\"/><text class=\"lbl\" x=\"37\" y=\"192\">Cl</text><circle class=\"mask\" cx=\"37\" cy=\"108\" r=\"11\"/><text class=\"lbl\" x=\"37\" y=\"108\">Cl</text></g><g class=\"grp g-urea\"><path class=\"bond\" d=\"M146.4 129 L186 117 L210 150 L186 183 L146.4 171\"/><line class=\"bond\" x1=\"210\" y1=\"146.5\" x2=\"242\" y2=\"146.5\"/><line class=\"bond\" x1=\"210\" y1=\"153.5\" x2=\"242\" y2=\"153.5\"/><circle class=\"mask\" cx=\"252\" cy=\"150\" r=\"11\"/><text class=\"lbl\" x=\"252\" y=\"150\">O</text><circle class=\"mask\" cx=\"186\" cy=\"117\" r=\"13\"/><text class=\"lbl\" x=\"186\" y=\"117\">HN</text><circle class=\"mask\" cx=\"186\" cy=\"183\" r=\"11\"/><text class=\"lbl\" x=\"186\" y=\"183\">N</text></g><g class=\"grp g-amine\"><path class=\"bond\" d=\"M186 183 L222.4 204 L258.8 183 L295.2 204 L295.2 246 L258.8 267 L222.4 246 L222.4 204\"/><circle class=\"mask\" cx=\"295.2\" cy=\"246\" r=\"11\"/><text class=\"lbl\" x=\"295.2\" y=\"246\">N</text></g><g class=\"grp g-ch2\"><path class=\"bond\" d=\"M295.2 246 L331.6 267 L368 246\"/></g><g class=\"grp g-arene2\"><path class=\"bond\" d=\"M368 246 L368 204 L404.4 183 L440.8 204 L440.8 246 L404.4 267 L368 246\"/><line class=\"bond\" x1=\"374.1\" y1=\"238.3\" x2=\"374.1\" y2=\"211.7\"/><line class=\"bond\" x1=\"408\" y1=\"192.1\" x2=\"431.1\" y2=\"205.4\"/><line class=\"bond\" x1=\"431.1\" y1=\"244.6\" x2=\"408\" y2=\"257.9\"/></g><g class=\"grp g-halo2\"><line class=\"bond\" x1=\"440.8\" y1=\"204\" x2=\"468\" y2=\"188\"/><circle class=\"mask\" cx=\"478\" cy=\"183\" r=\"12\"/><text class=\"lbl\" id=\"xhal\" x=\"478\" y=\"183\">Br</text></g><text class=\"cap\" x=\"20\" y=\"286\">5,6-DICHLORO</text><text class=\"cap\" x=\"196\" y=\"286\">PIPERIDINE</text><text class=\"cap\" x=\"398\" y=\"286\" id=\"cap2\">PARA-BROMO</text>", "page": "sr15099.html", "map": {"urea": ["urea"], "arene_rich": ["arene1"], "arene_plain": ["arene2"], "halo_ar": ["halo1", "halo2"], "amine3": ["amine"], "chain": ["ch2"]}}, "sr17018": {"name": "SR 17018", "sub": "Benzimidazolone opioid", "vb": "15 88 495 208", "svg": "<g class=\"grp g-arene1\"><path class=\"bond\" d=\"M146.4 171 L110 192 L73.6 171 L73.6 129 L110 108 L146.4 129 L146.4 171\"/><line class=\"bond\" x1=\"136.7\" y1=\"169.6\" x2=\"113.6\" y2=\"182.9\"/><line class=\"bond\" x1=\"79.7\" y1=\"163.3\" x2=\"79.7\" y2=\"136.7\"/><line class=\"bond\" x1=\"113.6\" y1=\"117.1\" x2=\"136.7\" y2=\"130.4\"/></g><g class=\"grp g-halo1\"><line class=\"bond\" x1=\"73.6\" y1=\"171\" x2=\"47\" y2=\"186\"/><line class=\"bond\" x1=\"73.6\" y1=\"129\" x2=\"47\" y2=\"114\"/><circle class=\"mask\" cx=\"37\" cy=\"192\" r=\"11\"/><text class=\"lbl\" x=\"37\" y=\"192\">Cl</text><circle class=\"mask\" cx=\"37\" cy=\"108\" r=\"11\"/><text class=\"lbl\" x=\"37\" y=\"108\">Cl</text></g><g class=\"grp g-urea\"><path class=\"bond\" d=\"M146.4 129 L186 117 L210 150 L186 183 L146.4 171\"/><line class=\"bond\" x1=\"210\" y1=\"146.5\" x2=\"242\" y2=\"146.5\"/><line class=\"bond\" x1=\"210\" y1=\"153.5\" x2=\"242\" y2=\"153.5\"/><circle class=\"mask\" cx=\"252\" cy=\"150\" r=\"11\"/><text class=\"lbl\" x=\"252\" y=\"150\">O</text><circle class=\"mask\" cx=\"186\" cy=\"117\" r=\"13\"/><text class=\"lbl\" x=\"186\" y=\"117\">HN</text><circle class=\"mask\" cx=\"186\" cy=\"183\" r=\"11\"/><text class=\"lbl\" x=\"186\" y=\"183\">N</text></g><g class=\"grp g-amine\"><path class=\"bond\" d=\"M186 183 L222.4 204 L258.8 183 L295.2 204 L295.2 246 L258.8 267 L222.4 246 L222.4 204\"/><circle class=\"mask\" cx=\"295.2\" cy=\"246\" r=\"11\"/><text class=\"lbl\" x=\"295.2\" y=\"246\">N</text></g><g class=\"grp g-ch2\"><path class=\"bond\" d=\"M295.2 246 L331.6 267 L368 246\"/></g><g class=\"grp g-arene2\"><path class=\"bond\" d=\"M368 246 L368 204 L404.4 183 L440.8 204 L440.8 246 L404.4 267 L368 246\"/><line class=\"bond\" x1=\"374.1\" y1=\"238.3\" x2=\"374.1\" y2=\"211.7\"/><line class=\"bond\" x1=\"408\" y1=\"192.1\" x2=\"431.1\" y2=\"205.4\"/><line class=\"bond\" x1=\"431.1\" y1=\"244.6\" x2=\"408\" y2=\"257.9\"/></g><g class=\"grp g-halo2\"><line class=\"bond\" x1=\"440.8\" y1=\"204\" x2=\"468\" y2=\"188\"/><circle class=\"mask\" cx=\"478\" cy=\"183\" r=\"12\"/><text class=\"lbl\" id=\"xhal\" x=\"478\" y=\"183\">Br</text></g><text class=\"cap\" x=\"20\" y=\"286\">5,6-DICHLORO</text><text class=\"cap\" x=\"196\" y=\"286\">PIPERIDINE</text><text class=\"cap\" x=\"398\" y=\"286\" id=\"cap2\">PARA-BROMO</text>", "page": "sr17018.html", "map": {"urea": ["urea"], "arene_rich": ["arene1"], "arene_plain": ["arene2"], "halo_ar": ["halo1", "halo2"], "amine3": ["amine"], "chain": ["ch2"]}}, "psilocybin": {"name": "Psilocybin", "sub": "Tryptamine &mdash; indole", "page": "psilocybin.html", "map": {"indole": ["indole"], "arene_rich": ["arene"], "amine3": ["amine3"], "chain": ["chain"], "phosphate": ["phos"]}, "svg": "<g class=\"grp g-arene\"><line class=\"bond\" x1=\"156.4\" y1=\"201.0\" x2=\"120.0\" y2=\"222.0\"/><line class=\"bond\" x1=\"153.6\" y1=\"209.6\" x2=\"128.9\" y2=\"223.9\"/><line class=\"bond\" x1=\"120.0\" y1=\"222.0\" x2=\"83.6\" y2=\"201.0\"/><line class=\"bond\" x1=\"83.6\" y1=\"201.0\" x2=\"83.6\" y2=\"159.0\"/><line class=\"bond\" x1=\"77.5\" y1=\"194.3\" x2=\"77.5\" y2=\"165.7\"/><line class=\"bond\" x1=\"83.6\" y1=\"159.0\" x2=\"120.0\" y2=\"138.0\"/><line class=\"bond\" x1=\"120.0\" y1=\"138.0\" x2=\"156.4\" y2=\"159.0\"/><line class=\"bond\" x1=\"128.9\" y1=\"136.1\" x2=\"153.6\" y2=\"150.4\"/><line class=\"bond\" x1=\"156.4\" y1=\"159.0\" x2=\"156.4\" y2=\"201.0\"/></g><g class=\"grp g-indole\"><line class=\"bond\" x1=\"156.4\" y1=\"159.0\" x2=\"196.4\" y2=\"147.0\"/><line class=\"bond\" x1=\"196.4\" y1=\"147.0\" x2=\"220.4\" y2=\"180.0\"/><line class=\"bond\" x1=\"220.4\" y1=\"180.0\" x2=\"196.4\" y2=\"213.0\"/><line class=\"bond\" x1=\"221.5\" y1=\"188.9\" x2=\"205.1\" y2=\"211.3\"/><line class=\"bond\" x1=\"196.4\" y1=\"213.0\" x2=\"156.4\" y2=\"201.0\"/><circle class=\"mask\" cx=\"196.4\" cy=\"147.0\" r=\"13\"/><text class=\"lbl\" x=\"196.4\" y=\"147.0\">HN</text></g><g class=\"grp g-chain\"><line class=\"bond\" x1=\"196.4\" y1=\"213.0\" x2=\"232.7\" y2=\"234.0\"/><line class=\"bond\" x1=\"232.7\" y1=\"234.0\" x2=\"269.1\" y2=\"213.0\"/><line class=\"bond\" x1=\"269.1\" y1=\"213.0\" x2=\"305.5\" y2=\"234.0\"/></g><g class=\"grp g-amine3\"><line class=\"bond\" x1=\"305.5\" y1=\"234.0\" x2=\"341.9\" y2=\"213.0\"/><line class=\"bond\" x1=\"305.5\" y1=\"234.0\" x2=\"305.5\" y2=\"276.0\"/><circle class=\"mask\" cx=\"305.5\" cy=\"234.0\" r=\"11\"/><text class=\"lbl\" x=\"305.5\" y=\"234.0\">N</text></g><g class=\"grp g-phos\"><line class=\"bond\" x1=\"120.0\" y1=\"222.0\" x2=\"120.0\" y2=\"264.0\"/><circle class=\"mask\" cx=\"120.0\" cy=\"264.0\" r=\"26\"/><text class=\"lbl\" x=\"120.0\" y=\"264.0\">OPO&#8323;H&#8322;</text></g><text class=\"cap\" x=\"60\" y=\"266\">INDOLE</text><text class=\"cap\" x=\"271\" y=\"266\">TERTIARY AMINE</text>", "vb": "54 108 318 220"}, "dmt": {"name": "DMT", "sub": "Tryptamine &mdash; indole", "page": "dmt.html", "map": {"indole": ["indole"], "arene_rich": ["arene"], "amine3": ["amine3"], "chain": ["chain"]}, "svg": "<g class=\"grp g-arene\"><line class=\"bond\" x1=\"156.4\" y1=\"201.0\" x2=\"120.0\" y2=\"222.0\"/><line class=\"bond\" x1=\"153.6\" y1=\"209.6\" x2=\"128.9\" y2=\"223.9\"/><line class=\"bond\" x1=\"120.0\" y1=\"222.0\" x2=\"83.6\" y2=\"201.0\"/><line class=\"bond\" x1=\"83.6\" y1=\"201.0\" x2=\"83.6\" y2=\"159.0\"/><line class=\"bond\" x1=\"77.5\" y1=\"194.3\" x2=\"77.5\" y2=\"165.7\"/><line class=\"bond\" x1=\"83.6\" y1=\"159.0\" x2=\"120.0\" y2=\"138.0\"/><line class=\"bond\" x1=\"120.0\" y1=\"138.0\" x2=\"156.4\" y2=\"159.0\"/><line class=\"bond\" x1=\"128.9\" y1=\"136.1\" x2=\"153.6\" y2=\"150.4\"/><line class=\"bond\" x1=\"156.4\" y1=\"159.0\" x2=\"156.4\" y2=\"201.0\"/></g><g class=\"grp g-indole\"><line class=\"bond\" x1=\"156.4\" y1=\"159.0\" x2=\"196.4\" y2=\"147.0\"/><line class=\"bond\" x1=\"196.4\" y1=\"147.0\" x2=\"220.4\" y2=\"180.0\"/><line class=\"bond\" x1=\"220.4\" y1=\"180.0\" x2=\"196.4\" y2=\"213.0\"/><line class=\"bond\" x1=\"221.5\" y1=\"188.9\" x2=\"205.1\" y2=\"211.3\"/><line class=\"bond\" x1=\"196.4\" y1=\"213.0\" x2=\"156.4\" y2=\"201.0\"/><circle class=\"mask\" cx=\"196.4\" cy=\"147.0\" r=\"13\"/><text class=\"lbl\" x=\"196.4\" y=\"147.0\">HN</text></g><g class=\"grp g-chain\"><line class=\"bond\" x1=\"196.4\" y1=\"213.0\" x2=\"232.7\" y2=\"234.0\"/><line class=\"bond\" x1=\"232.7\" y1=\"234.0\" x2=\"269.1\" y2=\"213.0\"/><line class=\"bond\" x1=\"269.1\" y1=\"213.0\" x2=\"305.5\" y2=\"234.0\"/></g><g class=\"grp g-amine3\"><line class=\"bond\" x1=\"305.5\" y1=\"234.0\" x2=\"341.9\" y2=\"213.0\"/><line class=\"bond\" x1=\"305.5\" y1=\"234.0\" x2=\"305.5\" y2=\"276.0\"/><circle class=\"mask\" cx=\"305.5\" cy=\"234.0\" r=\"11\"/><text class=\"lbl\" x=\"305.5\" y=\"234.0\">N</text></g><text class=\"cap\" x=\"60\" y=\"272\">INDOLE</text><text class=\"cap\" x=\"271\" y=\"272\">TERTIARY AMINE</text>", "vb": "54 108 318 220"}, "5meo": {"name": "5-MeO-DMT", "sub": "Tryptamine &mdash; indole", "page": "5meo-dmt.html", "map": {"indole": ["indole"], "arene_rich": ["arene"], "amine3": ["amine3"], "chain": ["chain"], "ome": ["ome"]}, "svg": "<g class=\"grp g-arene\"><line class=\"bond\" x1=\"156.4\" y1=\"201.0\" x2=\"120.0\" y2=\"222.0\"/><line class=\"bond\" x1=\"153.6\" y1=\"209.6\" x2=\"128.9\" y2=\"223.9\"/><line class=\"bond\" x1=\"120.0\" y1=\"222.0\" x2=\"83.6\" y2=\"201.0\"/><line class=\"bond\" x1=\"83.6\" y1=\"201.0\" x2=\"83.6\" y2=\"159.0\"/><line class=\"bond\" x1=\"77.5\" y1=\"194.3\" x2=\"77.5\" y2=\"165.7\"/><line class=\"bond\" x1=\"83.6\" y1=\"159.0\" x2=\"120.0\" y2=\"138.0\"/><line class=\"bond\" x1=\"120.0\" y1=\"138.0\" x2=\"156.4\" y2=\"159.0\"/><line class=\"bond\" x1=\"128.9\" y1=\"136.1\" x2=\"153.6\" y2=\"150.4\"/><line class=\"bond\" x1=\"156.4\" y1=\"159.0\" x2=\"156.4\" y2=\"201.0\"/></g><g class=\"grp g-indole\"><line class=\"bond\" x1=\"156.4\" y1=\"159.0\" x2=\"196.4\" y2=\"147.0\"/><line class=\"bond\" x1=\"196.4\" y1=\"147.0\" x2=\"220.4\" y2=\"180.0\"/><line class=\"bond\" x1=\"220.4\" y1=\"180.0\" x2=\"196.4\" y2=\"213.0\"/><line class=\"bond\" x1=\"221.5\" y1=\"188.9\" x2=\"205.1\" y2=\"211.3\"/><line class=\"bond\" x1=\"196.4\" y1=\"213.0\" x2=\"156.4\" y2=\"201.0\"/><circle class=\"mask\" cx=\"196.4\" cy=\"147.0\" r=\"13\"/><text class=\"lbl\" x=\"196.4\" y=\"147.0\">HN</text></g><g class=\"grp g-chain\"><line class=\"bond\" x1=\"196.4\" y1=\"213.0\" x2=\"232.7\" y2=\"234.0\"/><line class=\"bond\" x1=\"232.7\" y1=\"234.0\" x2=\"269.1\" y2=\"213.0\"/><line class=\"bond\" x1=\"269.1\" y1=\"213.0\" x2=\"305.5\" y2=\"234.0\"/></g><g class=\"grp g-amine3\"><line class=\"bond\" x1=\"305.5\" y1=\"234.0\" x2=\"341.9\" y2=\"213.0\"/><line class=\"bond\" x1=\"305.5\" y1=\"234.0\" x2=\"305.5\" y2=\"276.0\"/><circle class=\"mask\" cx=\"305.5\" cy=\"234.0\" r=\"11\"/><text class=\"lbl\" x=\"305.5\" y=\"234.0\">N</text></g><g class=\"grp g-ome\"><line class=\"bond\" x1=\"83.6\" y1=\"201.0\" x2=\"47.3\" y2=\"222.0\"/><circle class=\"mask\" cx=\"47.3\" cy=\"222.0\" r=\"17\"/><text class=\"lbl\" x=\"47.3\" y=\"222.0\">MeO</text></g><text class=\"cap\" x=\"60\" y=\"272\">INDOLE</text><text class=\"cap\" x=\"271\" y=\"272\">TERTIARY AMINE</text>", "vb": "17 108 355 220"}, "mescaline": {"name": "Mescaline", "sub": "Phenethylamine", "page": "mescaline.html", "map": {"arene_rich": ["arene"], "ome": ["ome"], "amine1": ["amine1"], "chain": ["chain"]}, "svg": "<g class=\"grp g-arene\"><line class=\"bond\" x1=\"186.4\" y1=\"201.0\" x2=\"150.0\" y2=\"222.0\"/><line class=\"bond\" x1=\"183.6\" y1=\"209.6\" x2=\"158.9\" y2=\"223.9\"/><line class=\"bond\" x1=\"150.0\" y1=\"222.0\" x2=\"113.6\" y2=\"201.0\"/><line class=\"bond\" x1=\"113.6\" y1=\"201.0\" x2=\"113.6\" y2=\"159.0\"/><line class=\"bond\" x1=\"107.5\" y1=\"194.3\" x2=\"107.5\" y2=\"165.7\"/><line class=\"bond\" x1=\"113.6\" y1=\"159.0\" x2=\"150.0\" y2=\"138.0\"/><line class=\"bond\" x1=\"150.0\" y1=\"138.0\" x2=\"186.4\" y2=\"159.0\"/><line class=\"bond\" x1=\"158.9\" y1=\"136.1\" x2=\"183.6\" y2=\"150.4\"/><line class=\"bond\" x1=\"186.4\" y1=\"159.0\" x2=\"186.4\" y2=\"201.0\"/></g><g class=\"grp g-ome\"><line class=\"bond\" x1=\"150.0\" y1=\"138.0\" x2=\"113.6\" y2=\"159.0\"/><circle class=\"mask\" cx=\"113.6\" cy=\"159.0\" r=\"17\"/><text class=\"lbl\" x=\"113.6\" y=\"159.0\">MeO</text><line class=\"bond\" x1=\"113.6\" y1=\"159.0\" x2=\"77.3\" y2=\"138.0\"/><circle class=\"mask\" cx=\"77.3\" cy=\"138.0\" r=\"17\"/><text class=\"lbl\" x=\"77.3\" y=\"138.0\">MeO</text><line class=\"bond\" x1=\"113.6\" y1=\"201.0\" x2=\"113.6\" y2=\"159.0\"/><circle class=\"mask\" cx=\"113.6\" cy=\"159.0\" r=\"17\"/><text class=\"lbl\" x=\"113.6\" y=\"159.0\">MeO</text></g><g class=\"grp g-chain\"><line class=\"bond\" x1=\"186.4\" y1=\"201.0\" x2=\"222.7\" y2=\"222.0\"/><line class=\"bond\" x1=\"222.7\" y1=\"222.0\" x2=\"259.1\" y2=\"201.0\"/><line class=\"bond\" x1=\"259.1\" y1=\"201.0\" x2=\"295.5\" y2=\"222.0\"/></g><g class=\"grp g-amine1\"><circle class=\"mask\" cx=\"295.5\" cy=\"222.0\" r=\"16\"/><text class=\"lbl\" x=\"295.5\" y=\"222.0\">H&#8322;N</text></g><text class=\"cap\" x=\"60\" y=\"262\">TRIMETHOXY RING</text><text class=\"cap\" x=\"255\" y=\"262\">PRIMARY AMINE</text>", "vb": "47 108 278 166"}, "2cb": {"name": "2C-B", "sub": "Phenethylamine", "page": "2cb.html", "map": {"arene_rich": ["arene"], "ome": ["ome"], "amine1": ["amine1"], "chain": ["chain"], "halo_ar": ["halo"]}, "svg": "<g class=\"grp g-arene\"><line class=\"bond\" x1=\"186.4\" y1=\"201.0\" x2=\"150.0\" y2=\"222.0\"/><line class=\"bond\" x1=\"183.6\" y1=\"209.6\" x2=\"158.9\" y2=\"223.9\"/><line class=\"bond\" x1=\"150.0\" y1=\"222.0\" x2=\"113.6\" y2=\"201.0\"/><line class=\"bond\" x1=\"113.6\" y1=\"201.0\" x2=\"113.6\" y2=\"159.0\"/><line class=\"bond\" x1=\"107.5\" y1=\"194.3\" x2=\"107.5\" y2=\"165.7\"/><line class=\"bond\" x1=\"113.6\" y1=\"159.0\" x2=\"150.0\" y2=\"138.0\"/><line class=\"bond\" x1=\"150.0\" y1=\"138.0\" x2=\"186.4\" y2=\"159.0\"/><line class=\"bond\" x1=\"158.9\" y1=\"136.1\" x2=\"183.6\" y2=\"150.4\"/><line class=\"bond\" x1=\"186.4\" y1=\"159.0\" x2=\"186.4\" y2=\"201.0\"/></g><g class=\"grp g-ome\"><line class=\"bond\" x1=\"186.4\" y1=\"159.0\" x2=\"222.7\" y2=\"138.0\"/><circle class=\"mask\" cx=\"222.7\" cy=\"138.0\" r=\"17\"/><text class=\"lbl\" x=\"222.7\" y=\"138.0\">OMe</text><line class=\"bond\" x1=\"113.6\" y1=\"201.0\" x2=\"77.3\" y2=\"222.0\"/><circle class=\"mask\" cx=\"77.3\" cy=\"222.0\" r=\"17\"/><text class=\"lbl\" x=\"77.3\" y=\"222.0\">OMe</text></g><g class=\"grp g-halo\"><line class=\"bond\" x1=\"113.6\" y1=\"159.0\" x2=\"77.3\" y2=\"138.0\"/><circle class=\"mask\" cx=\"77.3\" cy=\"138.0\" r=\"12\"/><text class=\"lbl\" x=\"77.3\" y=\"138.0\">Br</text></g><g class=\"grp g-chain\"><line class=\"bond\" x1=\"186.4\" y1=\"201.0\" x2=\"222.7\" y2=\"222.0\"/><line class=\"bond\" x1=\"222.7\" y1=\"222.0\" x2=\"259.1\" y2=\"201.0\"/><line class=\"bond\" x1=\"259.1\" y1=\"201.0\" x2=\"295.5\" y2=\"222.0\"/></g><g class=\"grp g-amine1\"><circle class=\"mask\" cx=\"295.5\" cy=\"222.0\" r=\"16\"/><text class=\"lbl\" x=\"295.5\" y=\"222.0\">H&#8322;N</text></g><text class=\"cap\" x=\"68\" y=\"262\">DIMETHOXY RING</text><text class=\"cap\" x=\"255\" y=\"262\">PRIMARY AMINE</text>", "vb": "47 108 278 166"}, "harmala": {"name": "Harmala", "sub": "&#946;-carboline &mdash; indole", "page": "harmala.html", "map": {"indole": ["indole"], "arene_rich": ["arene"], "pyridine": ["pyridine"]}, "svg": "<g class=\"grp g-arene\"><line class=\"bond\" x1=\"146.4\" y1=\"201.0\" x2=\"110.0\" y2=\"222.0\"/><line class=\"bond\" x1=\"143.6\" y1=\"209.6\" x2=\"118.9\" y2=\"223.9\"/><line class=\"bond\" x1=\"110.0\" y1=\"222.0\" x2=\"73.6\" y2=\"201.0\"/><line class=\"bond\" x1=\"73.6\" y1=\"201.0\" x2=\"73.6\" y2=\"159.0\"/><line class=\"bond\" x1=\"67.5\" y1=\"194.3\" x2=\"67.5\" y2=\"165.7\"/><line class=\"bond\" x1=\"73.6\" y1=\"159.0\" x2=\"110.0\" y2=\"138.0\"/><line class=\"bond\" x1=\"110.0\" y1=\"138.0\" x2=\"146.4\" y2=\"159.0\"/><line class=\"bond\" x1=\"118.9\" y1=\"136.1\" x2=\"143.6\" y2=\"150.4\"/><line class=\"bond\" x1=\"146.4\" y1=\"159.0\" x2=\"146.4\" y2=\"201.0\"/></g><g class=\"grp g-indole\"><line class=\"bond\" x1=\"146.4\" y1=\"159.0\" x2=\"186.4\" y2=\"147.0\"/><line class=\"bond\" x1=\"186.4\" y1=\"147.0\" x2=\"210.4\" y2=\"180.0\"/><line class=\"bond\" x1=\"210.4\" y1=\"180.0\" x2=\"186.4\" y2=\"213.0\"/><line class=\"bond\" x1=\"211.5\" y1=\"188.9\" x2=\"195.1\" y2=\"211.3\"/><line class=\"bond\" x1=\"186.4\" y1=\"213.0\" x2=\"146.4\" y2=\"201.0\"/><circle class=\"mask\" cx=\"186.4\" cy=\"147.0\" r=\"13\"/><text class=\"lbl\" x=\"186.4\" y=\"147.0\">HN</text></g><g class=\"grp g-pyridine\"><line class=\"bond\" x1=\"210.4\" y1=\"180.0\" x2=\"251.0\" y2=\"184.3\"/><line class=\"bond\" x1=\"217.5\" y1=\"174.6\" x2=\"245.1\" y2=\"177.5\"/><line class=\"bond\" x1=\"251.0\" y1=\"184.3\" x2=\"267.5\" y2=\"221.6\"/><line class=\"bond\" x1=\"267.5\" y1=\"221.6\" x2=\"243.5\" y2=\"254.6\"/><line class=\"bond\" x1=\"268.6\" y1=\"230.4\" x2=\"252.3\" y2=\"252.9\"/><line class=\"bond\" x1=\"243.5\" y1=\"254.6\" x2=\"203.0\" y2=\"250.3\"/><line class=\"bond\" x1=\"203.0\" y1=\"250.3\" x2=\"186.4\" y2=\"213.0\"/><line class=\"bond\" x1=\"194.7\" y1=\"246.8\" x2=\"183.5\" y2=\"221.4\"/><circle class=\"mask\" cx=\"267.5\" cy=\"221.6\" r=\"11\"/><text class=\"lbl\" x=\"267.5\" y=\"221.6\">N</text></g><text class=\"cap\" x=\"34\" y=\"266\">&#946;-CARBOLINE CORE &mdash; INDOLE FUSED TO PYRIDINE</text>", "vb": "44 108 254 199"}};
+const TAGS={"indole": "Indole ring (N&ndash;H, C2=C3)", "urea": "Cyclic urea + free N&ndash;H", "arene_rich": "Electron-rich aromatic ring", "arene_plain": "Plain aromatic ring", "ome": "Methoxy / alkoxy groups", "phosphate": "Phosphate ester", "amine1": "Primary amine", "amine2": "Secondary amine", "amine3": "Tertiary amine", "halo_ar": "Aryl halogen", "pyridine": "Pyridine nitrogen", "chain": "Alkyl linker"};
+const REAGENTS=[{"id": "ehrlich", "name": "Ehrlich", "mix": "p-dimethylaminobenzaldehyde (DMAB) in acid", "normally": "The indole test. DMAB condenses with the electron-rich C2 of an indole ring and gives a purple.", "hits": ["indole", "urea", "arene_rich"], "hlc": "#C8564A", "obs": {"sr15099": {"c": ["#B8261B"], "t": "Red", "p": "plate"}, "sr17018": {"c": ["#B8261B", "#8C2E14"], "t": "Red, deepening to red-brown", "p": "plate"}, "psilocybin": {"c": ["#6B3A8A"], "t": "Purple", "p": "ref", "n": "Published reference for indoles generally, not an ÆTHER plate."}, "dmt": {"c": ["#6B3A8A"], "t": "Purple", "p": "ref", "n": "Published reference for indoles generally, not an ÆTHER plate."}, "5meo": {"c": ["#6B3A8A"], "t": "Purple", "p": "ref", "n": "Published reference for indoles generally, not an ÆTHER plate."}, "harmala": {"c": ["#6B3A8A"], "t": "Purple", "p": "ref", "n": "Published reference for indoles generally, not an ÆTHER plate."}}, "note": "This is the reagent where having an indole matters most. Every tryptamine on this site has one, and purple is the expected answer. The SR compounds have no indole at all, and the red they gave is a different reaction &mdash; DMAB in strong acid is simply a reactive aldehyde, and the benzimidazolone ring is electron-rich enough to condense with it."}, {"id": "hofmann", "name": "Hofmann", "mix": "DMAB with ferric chloride in sulfuric acid (van Urk variant)", "normally": "A close variant of Ehrlich, used for LSD and other indoles.", "hits": ["indole", "urea", "arene_rich"], "hlc": "#C8564A", "obs": {"sr15099": {"c": ["#F2B8C6"], "t": "Light pink", "p": "plate"}, "sr17018": {"c": ["#EE9BB4"], "t": "Pink", "p": "plate"}}, "note": "Same chemistry as Ehrlich at a different strength. On an indole it should track Ehrlich; on the SR compounds it gave a much milder version of the same red, which is the consistency you would hope for from two preparations of one reagent."}, {"id": "marquis", "name": "Marquis", "mix": "Formaldehyde in concentrated sulfuric acid", "normally": "Electron-rich aromatics &mdash; phenols, methoxy and methylenedioxy rings, opiates, MDMA.", "hits": ["arene_rich", "ome", "indole"], "hlc": "#C8864A", "obs": {"sr15099": {"c": ["#C96A3A"], "t": "Light burnt orange", "p": "plate"}, "sr17018": {"c": ["#F09878"], "t": "Salmon", "p": "plate"}, "2cb": {"c": ["#E8DC6A", "#6E8F4A"], "t": "Yellow shifting to green", "p": "ref", "n": "Reported as typical of the 2C-x family; single harm-reduction reference, treat as indicative."}}, "note": "Marquis is the classic methoxy-ring reagent, which is why it is the informative one for mescaline and the 2C-x compounds and close to useless on the SR compounds &mdash; formaldehyde is a weak electrophile and the SR ring carries two deactivating chlorines."}, {"id": "froehde", "name": "Froehde", "mix": "Molybdic acid / sodium molybdate in sulfuric acid", "normally": "An oxidiser. The colour is molybdenum being reduced &mdash; the classic molybdenum blues and purples.", "hits": ["arene_rich", "indole", "urea", "ome"], "hlc": "#8E7BC8", "obs": {"sr15099": {"c": ["#B49AC8", "#A8C49A"], "t": "Light purple, shifting to light green", "p": "plate"}, "sr17018": {"c": ["#B49AC8"], "t": "Light purple", "p": "plate"}}, "note": "The purple is reduced molybdenum, so something is being oxidised; an electron-rich ring is the usual electron source. Note what this means: the colour reports on the reagent, not on your compound."}, {"id": "mandelin", "name": "Mandelin", "mix": "Ammonium vanadate in sulfuric acid", "normally": "An oxidiser. Vanadium walks down its oxidation states and each one has its own colour.", "hits": ["arene_rich", "indole", "urea", "ome"], "hlc": "#7FA050", "obs": {"sr15099": {"c": ["#6E8F4A", "#C9762E", "#6B3A7A"], "t": "Green with orange streaks that turned purple", "p": "plate"}, "sr17018": {"c": ["#6E8F4A", "#C9762E", "#6B3A7A"], "t": "Green with orange streaks that turned purple", "p": "plate"}}, "note": "The colour sequence is the vanadium reporting on itself: yellow V(V) to blue V(IV) to green V(III), streaking as the solid dissolves unevenly. Identical on both SR compounds down to the streaks. Published charts disagree with each other badly on Mandelin &mdash; one older DanceSafe kit listing and the current pamphlet give different answers for the same drug &mdash; so check which chart you are reading."}, {"id": "mecke", "name": "Mecke", "mix": "Selenious acid in sulfuric acid", "normally": "A strong oxidiser. Blue-green with opiates, strong colours with indoles.", "hits": ["indole", "arene_rich", "urea", "ome"], "hlc": "#4A9E7F", "obs": {"sr15099": {"c": ["#10140F", "#1E3A2A", "#A32318"], "t": "Black to dark green, red edge ring", "p": "plate"}, "sr17018": {"c": ["#10140F", "#1E3A2A", "#4B2350"], "t": "Black to dark green, pink ring darkening to deep purple", "p": "plate"}}, "note": "The harshest oxidant in the set. Near-black products usually mean extensive oxidation rather than one clean chromophore, which makes a dark result hard to read. The coloured edge ring is where reagent meets undissolved solid &mdash; the least controlled part of the test."}, {"id": "liebermann", "name": "Liebermann", "mix": "Sodium nitrite in concentrated sulfuric acid", "normally": "Nitrosation. Wants a phenol, an activated ring, or an amine carrying an N&ndash;H.", "hits": ["arene_rich", "ome", "amine1", "amine2", "indole"], "hlc": "#C8864A", "obs": {"sr15099": {"c": ["#F0B072"], "t": "Light orange", "p": "plate"}, "sr17018": {"c": ["#E8E4D8"], "t": "Mostly clear", "p": "plate"}}, "note": "Essentially negative on SR 17018 and barely positive on SR-15099, which fits: the only N&ndash;H in those molecules sits on a urea, a poor nucleophile. It has far more to work with on a primary amine or a methoxylated ring."}, {"id": "simons", "name": "Simons", "mix": "Acetaldehyde, sodium nitroprusside, sodium carbonate", "normally": "SECONDARY amines only &mdash; a deep blue with MDMA and methamphetamine. Blind to tertiary amines.", "hits": ["amine2"], "hlc": "#5A8FB8", "obs": {"sr15099": {"c": ["#F2B8C6"], "t": "Light pink &mdash; no blue", "p": "plate"}, "sr17018": {"c": ["#F2B8C6"], "t": "Light pink, powder did not dissolve", "p": "plate"}}, "note": "A clean negative on the SR compounds, and the most useful single result in the panel. It is also negative by design on every tryptamine here &mdash; psilocybin, DMT and 5-MeO-DMT all carry a <em>tertiary</em> amine, which Simons cannot see. A blue well means a secondary amine is present, and on these compounds that means something is in there that should not be."}, {"id": "robadope", "name": "Robadope", "mix": "Acetone, sodium nitroprusside, sodium carbonate &mdash; Simons with acetone in place of acetaldehyde", "normally": "PRIMARY amines &mdash; amphetamine, MDA, and the phenethylamines. The complement to Simons; run the two as a pair.", "hits": ["amine1"], "hlc": "#5A8FB8", "obs": {"sr15099": {"c": ["#A8C49A"], "t": "Light green &mdash; no blue", "p": "plate"}, "sr17018": {"c": ["#A8C49A"], "t": "Light green &mdash; no blue", "p": "plate"}}, "note": "This is the reagent that separates the two halves of this site. Mescaline and 2C-B carry a primary amine and Robadope has something to react with; the tryptamines and the SR compounds do not, and it has nothing. Taken with Simons on the SR plates it says: no primary amine, no secondary amine."}, {"id": "zimmermann", "name": "Zimmermann", "mix": "1,3-dinitrobenzene with potassium hydroxide", "normally": "Enolisable ketones &mdash; the purple it gives benzodiazepines and cathinones is a Janovsky complex.", "hits": ["ketone_enol"], "hlc": "#5A8FB8", "obs": {"sr15099": {"c": ["#F2C39A", "#EBCB8B"], "t": "Peach, holding with a yellow tint", "p": "plate"}, "sr17018": {"c": ["#F2C39A"], "t": "Peach", "p": "plate"}}, "note": "Nothing on this site has an enolisable ketone, so Zimmermann has no target anywhere in this set. On the SR compounds that deserves spelling out: there <em>is</em> a C=O, but it is a urea carbonyl with a nitrogen either side and no hydrogen next door to remove. It cannot enolise, so no purple. The peach is the reagent's own colour in base."}];
+
+var mol=document.getElementById('mol'), rlist=document.getElementById('rlist'),
+    detail=document.getElementById('detail'), legend=document.getElementById('legend'),
+    picker=document.getElementById('picker'), tog=document.getElementById('tog');
+var cur='sr15099', active=null, activeTag=null;
+
+function sw(cols){ return cols && cols.length
+  ? '<span class="sw">'+cols.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</span>'
+  : '<span class="sw empty"></span>'; }
+
+function hitsOf(r){                       // which svg group classes this reagent lights up
+  var m=COMPOUNDS[cur].map, out=[];
+  r.hits.forEach(function(t){ if(m[t]) out=out.concat(m[t]); });
+  return out;
+}
+function tagsHit(r){ var m=COMPOUNDS[cur].map; return r.hits.filter(function(t){return m[t];}); }
+
+function paintPicker(){
+  picker.innerHTML=Object.keys(COMPOUNDS).map(function(k){
+    return '<button data-k="'+k+'"'+(k===cur?' class="on"':'')+'>'+COMPOUNDS[k].name+'</button>';}).join('');
+}
+function paintMol(){
+  var c=COMPOUNDS[cur];
+  mol.setAttribute('viewBox', c.vb);
+  mol.innerHTML=c.svg;
+  tog.hidden = (cur!=='sr15099' && cur!=='sr17018');
+  if(!tog.hidden){
+    var isBr = cur==='sr15099';
+    document.getElementById('b15').classList.toggle('on', isBr);
+    document.getElementById('b17').classList.toggle('on', !isBr);
+    var x=document.getElementById('xhal'), cp=document.getElementById('cap2');
+    if(x) x.textContent = isBr?'Br':'Cl';
+    if(cp) cp.textContent = isBr?'PARA-BROMO':'PARA-CHLORO';
+  }
+}
+function paintLegend(){
+  var m=COMPOUNDS[cur].map;
+  legend.innerHTML=Object.keys(m).map(function(t){
+    return '<button class="chip'+(activeTag===t?' on':'')+'" data-g="'+t+'">'+TAGS[t]+'</button>';}).join('');
+}
+function paintList(){
+  rlist.innerHTML=REAGENTS.map(function(r){
+    var o=r.obs[cur], has=tagsHit(r).length>0;
+    return '<button class="r'+(active===r.id?' on':'')+'" data-id="'+r.id+'">'+
+      sw(o&&o.c)+'<span class="rname">'+r.name+'</span>'+
+      '<span class="tag '+(has?'pos':'none')+'">'+(has?'has a target':'no target')+'</span></button>';
+  }).join('');
+}
+function highlight(classes, colour){
+  [].forEach.call(mol.querySelectorAll('.grp'), function(g){ g.classList.remove('hit'); });
+  if(!classes || !classes.length){ mol.removeAttribute('data-hl'); return; }
+  mol.setAttribute('data-hl','1');
+  mol.style.setProperty('--hlc', colour||'#C8A94A');
+  classes.forEach(function(c){
+    var el=mol.querySelector('.g-'+c); if(el) el.classList.add('hit');
+  });
+}
+var PROV={plate:'Observed on our own spot plate, December 2026.',
+          ref:'Published reference value, not our measurement.'};
+function show(id){
+  activeTag=null; active=id;
+  var r=REAGENTS.filter(function(x){return x.id===id;})[0];
+  if(!r){ highlight(null); detail.innerHTML=empty(); paintList(); paintLegend(); return; }
+  highlight(hitsOf(r), r.hlc);
+  var th=tagsHit(r), o=r.obs[cur];
+  var obsHtml;
+  if(o){ obsHtml='<div class="obs"><div>'+sw(o.c)+'<span><b>'+COMPOUNDS[cur].name+'</b><small>'+o.t+'</small></span></div></div>'+
+                '<div class="prov">'+PROV[o.p]+(o.n?' '+o.n:'')+'</div>'; }
+  else { obsHtml='<div class="obs"><div>'+sw(null)+'<span><b>'+COMPOUNDS[cur].name+'</b><small>Not tested &mdash; no colour we can stand behind</small></span></div></div>'+
+                '<div class="prov">We have not run this reagent on this compound, and we are not filling the cell from a chart we cannot verify.</div>'; }
+  detail.innerHTML='<h3>'+r.name+'</h3><p class="mix">'+r.mix+'</p>'+
+    '<div class="row"><b>Normally</b><span>'+r.normally+'</span></div>'+
+    '<div class="row"><b>In this molecule</b><span>'+
+      (th.length? 'Responds to: '+th.map(function(t){return TAGS[t];}).join(' &middot; ')
+                : '<em>Nothing here for it to react with.</em> Any colour would be the reagent itself, or an impurity.')+
+    '</span></div>'+ obsHtml +
+    '<div class="row" style="margin-top:.9rem"><b>Reading it</b><span>'+r.note+'</span></div>';
+  paintList(); paintLegend();
+}
+function empty(){
+  var n=COMPOUNDS[cur];
+  return '<h3>'+n.name+'</h3><p class="mix">'+n.sub+'</p>'+
+    '<div class="row"><b>Groups</b><span>'+Object.keys(n.map).map(function(t){return TAGS[t];}).join(' &middot; ')+'</span></div>'+
+    '<div class="row"><b>Start</b><span>Click a reagent to see what it responds to, or a group below the diagram to see which reagents touch it.</span></div>'+
+    '<div class="row"><b>Full page</b><span><a href="'+n.page+'" style="color:#9A7D2E;">'+n.name+' &rarr;</a></span></div>';
+}
+function showTag(t){
+  active=null; activeTag=t;
+  highlight(COMPOUNDS[cur].map[t], '#C8A94A');
+  var hits=REAGENTS.filter(function(r){return r.hits.indexOf(t)>=0;});
+  detail.innerHTML='<h3>'+TAGS[t]+'</h3><p class="mix">In '+COMPOUNDS[cur].name+'</p>'+
+    '<div class="row"><b>Reagents</b><span>'+(hits.length
+      ? hits.length+' of the ten respond here &mdash; '+hits.map(function(h){return h.name;}).join(', ')
+      : 'No reagent in this panel asks about this group.')+'</span></div>'+
+    (t==='halo_ar' ? '<div class="row"><b>Note</b><span>No reagent in the panel responds to an aryl halogen. On the SR compounds this single atom is the only difference between SR-15099 and SR 17018, which is exactly why a colour test cannot tell them apart. On 2C-B it is why Robadope and Marquis cannot distinguish it from 2C-I.</span></div>' : '')+
+    (t==='chain' ? '<div class="row"><b>Note</b><span>Nothing responds to a plain alkyl linker. It is listed because it is what joins the two halves of the molecule &mdash; and because breaking it would expose an amine that Simons or Robadope would see.</span></div>' : '')+
+    (t==='amine3' ? '<div class="row"><b>Note</b><span>A tertiary amine is invisible to both nitroprusside reagents. That is the point of running Simons and Robadope as a pair: between them they tell you whether a nitrogen carries a hydrogen, and here neither finds one.</span></div>' : '');
+  paintList(); paintLegend();
+}
+picker.addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  cur=b.dataset.k; active=null; activeTag=null;
+  paintPicker(); paintMol(); paintLegend(); paintList(); detail.innerHTML=empty();
+});
+rlist.addEventListener('click',function(e){
+  var b=e.target.closest('.r'); if(!b) return;
+  show(active===b.dataset.id? null : b.dataset.id);
+});
+legend.addEventListener('click',function(e){
+  var b=e.target.closest('.chip'); if(!b) return;
+  if(activeTag===b.dataset.g){ activeTag=null; highlight(null); detail.innerHTML=empty(); paintLegend(); paintList(); }
+  else showTag(b.dataset.g);
+});
+function setSR(k){ cur=k; active=null; activeTag=null; paintPicker(); paintMol(); paintLegend(); paintList(); detail.innerHTML=empty(); }
+document.getElementById('b15').addEventListener('click',function(){setSR('sr15099');});
+document.getElementById('b17').addEventListener('click',function(){setSR('sr17018');});
+
+paintPicker(); paintMol(); paintLegend(); paintList(); detail.innerHTML=empty();
+</script>
+</body>
+</html>
