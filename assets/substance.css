@@ -541,3 +541,8 @@ textarea:focus-visible,
 @media (max-width: 640px) {
   .reagent-photos { grid-template-columns: 1fr; }
 }
+
+/* Section sub-headings (h3 inside .section) — was inline in receptor.html only */
+.sub-title { font-family: 'GeometosRounded', sans-serif; font-size: 0.6rem;
+  letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold);
+  margin: 1.75rem 0 0.85rem; }
