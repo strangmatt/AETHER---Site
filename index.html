@@ -119,6 +119,27 @@
 
     .store-cta i { font-size: 1.1em; }
 
+    /* Community chat button, under the store button */
+    .community-cta {
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1rem auto 0;
+      background: transparent;
+      color: var(--gold);
+      font-family: 'GeometosRounded', sans-serif;
+      font-size: clamp(0.75rem, 1.9vw, 0.95rem);
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.95rem 2.2rem;
+      border: 1px solid var(--gold);
+      transition: background 0.2s, color 0.2s;
+    }
+    .community-cta:hover { background: var(--gold); color: var(--black); }
+    @media (max-width: 480px) { .community-cta { width: 100%; justify-content: center; letter-spacing: 0.18em; padding: 0.9rem 1.5rem; } }
+
     /* Top quick actions (Library + Signal) */
     .top-actions {
       display: flex;
@@ -908,6 +929,9 @@
     <a class="store-cta" href="https://aether-shop-aether4.vercel.app" target="_blank" rel="noopener">
       <i class="fa-solid fa-shield-heart"></i> Psychedelic &amp; Harm Reduction Store
     </a>
+    <a class="community-cta" href="https://aether-community-aether4.vercel.app/" target="_blank" rel="noopener">
+      <i class="fa-solid fa-comments"></i> Community Chat
+    </a>
 
     <div class="rule"></div>
 
@@ -1096,7 +1120,6 @@
         with other people doing the reading.
       </p>
       <div class="community-links">
-        <a class="community-btn" href="https://aether-community-aether4.vercel.app/" target="_blank" rel="noopener"><i class="fa-solid fa-comments" aria-hidden="true"></i> &AElig;THER Community chat</a>
         <a class="community-btn discord" data-discord hidden href="#" target="_blank" rel="noopener"><i class="fa-brands fa-discord" aria-hidden="true"></i> Join the Discord</a>
         <a class="community-btn" href="https://www.reddit.com/user/a2aether" target="_blank" rel="noopener me"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i> &AElig;THER on Reddit</a>
         <a class="community-btn" href="https://www.reddit.com/r/SR17018/" target="_blank" rel="noopener"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i> r/SR17018</a>
