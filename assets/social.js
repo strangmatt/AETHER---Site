@@ -9,7 +9,7 @@
  * and any [data-discord-card] wrapper (the Discord card on community.html) is unhidden.
  */
 (function () {
-  var DISCORD = '';
+  var DISCORD = 'https://discord.gg/PJxwTKEZbh';
 
   var LINKS = [
     { name: 'Instagram', icon: 'fa-instagram',   url: 'https://www.instagram.com/a2aether' },
