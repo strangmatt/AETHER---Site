@@ -9,7 +9,7 @@
  * and any [data-discord-card] wrapper (the Discord card on community.html) is unhidden.
  */
 (function () {
-  var DISCORD = 'https://discord.gg/PJxwTKEZbh';
+  var DISCORD = ''; // hidden until the forum-Discord bridge is live (owner 17 Dec). Invite: https://discord.gg/PJxwTKEZbh
 
   var LINKS = [
     { name: 'Instagram', icon: 'fa-instagram',   url: 'https://www.instagram.com/a2aether' },
