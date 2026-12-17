@@ -18,6 +18,9 @@
     { name: 'Threads',   icon: 'fa-threads',     url: 'https://www.threads.com/@a2aether' },
     { name: 'Reddit',    icon: 'fa-reddit-alien', url: 'https://www.reddit.com/user/a2aether' }
   ];
+  // Owner 17 Dec: hide ÆTHER's own social accounts until they are live. Set to true to show them again.
+  var SOCIAL_LIVE = false;
+  if (!SOCIAL_LIVE) LINKS = [];
   if (DISCORD) LINKS.push({ name: 'Discord', icon: 'fa-discord', url: DISCORD });
 
   var CSS =
@@ -53,7 +56,7 @@
       s.textContent = CSS;
       document.head.appendChild(s);
     }
-    var targets = document.querySelectorAll('footer, [data-social]');
+    var targets = LINKS.length ? document.querySelectorAll('footer, [data-social]') : [];
     for (var k = 0; k < targets.length; k++) {
       if (!targets[k].querySelector('.ae-social')) targets[k].appendChild(build());
     }
