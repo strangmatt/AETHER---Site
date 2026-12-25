@@ -18,8 +18,9 @@
     { name: 'Threads',   icon: 'fa-threads',     url: 'https://www.threads.com/@a2aether' },
     { name: 'Reddit',    icon: 'fa-reddit-alien', url: 'https://www.reddit.com/user/a2aether' }
   ];
-  // Owner 17 Dec: hide ÆTHER's own social accounts until they are live. Set to true to show them again.
-  var SOCIAL_LIVE = false;
+  // Shown again on the education site 24 Dec 2026 (owner). The shop's copy stays false: do not copy this line there.
+  // Not shown on the price sheet page.
+  var SOCIAL_LIVE = !/\/pricesheet(\.html)?$/.test(location.pathname);
   if (!SOCIAL_LIVE) LINKS = [];
   if (DISCORD) LINKS.push({ name: 'Discord', icon: 'fa-discord', url: DISCORD });
 
